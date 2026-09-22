@@ -24,7 +24,7 @@ namespace FrozenBox.TagsSystem.Networking
         }
 
         public bool Equals(NetFlagsHandle other) => _source.Equals(other._source) && _flags == other._flags;
-        public override bool Equals(object? obj) => obj is NetTagHandle other && Equals(other);
+        public override bool Equals(object? obj) => obj is NetFlagsHandle other && Equals(other);
         public override int GetHashCode() => HashCode.Combine(_source, _flags);
 
         public static bool operator ==(NetFlagsHandle left, NetFlagsHandle right) => left.Equals(right);
