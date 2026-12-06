@@ -1,0 +1,15 @@
+{
+  "name": "com.frozenbox.tagssystem",
+  "version": "2.0.0",
+  "displayName": "FrozenBox Tags System",
+  "description": "Hierarchical tags grouped by sources: string-free code access through code generation, GameObject components, a registry of tagged objects, Netcode for GameObjects and ECS support. Requires the FrozenBox.Utils, FrozenBox.Utils.Editor and FrozenBox.Serialization.Editor assemblies in the consuming project.",
+  "unity": "6000.5",
+  "author": {
+    "name": "FrozenBox"
+  },
+  "keywords": [
+    "tags",
+    "gameplay tags",
+    "netcode"
+  ]
+}

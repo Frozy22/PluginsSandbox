@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c4e8ccbe92ac41719694ea77f33ee606, type: 3}
+  m_Script: {fileID: 11500000, guid: f1f7d06b99d94b2b8a2021e7419ad632, type: 3}
   m_Name: New TagsSource
   m_EditorClassIdentifier: FrozenBox.TagsSystem::FrozenBox.TagsSystem.TagsSource
   _sourceId:
@@ -273,3 +273,7 @@ MonoBehaviour:
     Index: -1
   _nextIndex: 0
   _retiredIndices: 
+  _generateCode: 0
+  _className: NewTagsSourceTags
+  _namespace: 
+  _generateEcsComponent: 0
