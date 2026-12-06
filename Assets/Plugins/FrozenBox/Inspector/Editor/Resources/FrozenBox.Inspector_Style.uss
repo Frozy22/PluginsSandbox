@@ -1,4 +1,5 @@
-VisualElement {}
+VisualElement {
+}
 
 .fr--inspector__hidden_element {
     visibility: hidden;
@@ -9,18 +10,6 @@ VisualElement {}
     margin-left: 3px;
     margin-right: -2px;
     height: 18px;
-}
-
-.fr--go-inspector-context__divider {
-    margin-top: 10px;
-    width: 120%;
-    left: -30px;
-    background-color: rgba(26,26,26, 1);
-    border-top-width: 1px;
-}
-
-.fr--go-inspector-context__container {
-    padding-top: 6px;
 }
 
 .fr--go-inspector-context__component_selection {
@@ -40,4 +29,17 @@ VisualElement {}
 
 .fr--go-inspector-context__toggled_button {
     background-color: transparent;
+}
+
+/* Divider between the Transform editor and the panel, as in the previous version. */
+.fr--components-panel {
+    margin-top: 4px;
+    padding: 6px 4px 6px 14px;
+    border-top-width: 1px;
+    border-top-color: rgba(26, 26, 26, 1);
+}
+
+.fr--components-panel__mode_button {
+    margin-left: auto;
+    -unity-font-style: italic;
 }

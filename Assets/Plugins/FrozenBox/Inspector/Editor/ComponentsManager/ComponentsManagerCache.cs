@@ -12,17 +12,16 @@ using UnityEngine;
 namespace FrozenBox.Inspector.Editor.ComponentsManager
 {
     [Serializable]
-    internal sealed class ComponentsManagerCache : EditorSingletonData<ComponentsManagerCache>, 
+    public sealed class ComponentsManagerCache : EditorSingletonData<ComponentsManagerCache>,
         ILRUCache<GlobalObjectId, string>, ISerializationCallbackReceiver
     {
-        [SerializeField]
-        private Dictionary<string, string> _hiddenComponents = new();
+        [SerializeField] private Dictionary<string, string> _hiddenComponents = new();
 
         public int Count => _hiddenComponentsCache.Count;
         public int Capacity => _hiddenComponentsCache.Capacity;
 
         private readonly LRUCache<GlobalObjectId, string> _hiddenComponentsCache = new(128);
-        
+
         public void OnBeforeSerialize()
         {
             _hiddenComponents = _hiddenComponentsCache.ToDictionary(pair => pair.Key.ToString(), pair => pair.Value);
@@ -31,8 +30,11 @@ namespace FrozenBox.Inspector.Editor.ComponentsManager
         public void OnAfterDeserialize()
         {
             _hiddenComponentsCache.Clear();
-            
-            foreach (var (key, value) in _hiddenComponents) {
+
+            // Entries are saved most recent first, and Add puts each entry at the front,
+            // so they are restored in reverse to keep the LRU order across domain reloads.
+            foreach (var (key, value) in _hiddenComponents.Reverse())
+            {
                 if (GlobalObjectId.TryParse(key, out var objectId))
                     _hiddenComponentsCache.Add(objectId, value);
             }
@@ -46,25 +48,27 @@ namespace FrozenBox.Inspector.Editor.ComponentsManager
 
         public bool Remove(GlobalObjectId key)
         {
-            if (_hiddenComponentsCache.Remove(key)) {
+            if (_hiddenComponentsCache.Remove(key))
+            {
                 EditorUtility.SetDirty(this);
                 return true;
             }
-            
-            return false;
-        }
-        
-        public bool Remove(GlobalObjectId key, [MaybeNullWhen(false)] out string value)
-        {
-            if (_hiddenComponentsCache.Remove(key, out value)) {
-                EditorUtility.SetDirty(this);
-                return true;
-            }
-            
+
             return false;
         }
 
-        public bool TryGetValue(GlobalObjectId key, [MaybeNullWhen(false)] out string value) 
+        public bool Remove(GlobalObjectId key, [MaybeNullWhen(false)] out string value)
+        {
+            if (_hiddenComponentsCache.Remove(key, out value))
+            {
+                EditorUtility.SetDirty(this);
+                return true;
+            }
+
+            return false;
+        }
+
+        public bool TryGetValue(GlobalObjectId key, [MaybeNullWhen(false)] out string value)
             => _hiddenComponentsCache.TryGetValue(key, out value);
 
         public void Clear()
@@ -78,7 +82,7 @@ namespace FrozenBox.Inspector.Editor.ComponentsManager
             AssetDatabase.SaveAssetIfDirty(this);
         }
 
-        public IEnumerator<KeyValuePair<GlobalObjectId, string>> GetEnumerator() 
+        public IEnumerator<KeyValuePair<GlobalObjectId, string>> GetEnumerator()
             => _hiddenComponentsCache.GetEnumerator();
 
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();

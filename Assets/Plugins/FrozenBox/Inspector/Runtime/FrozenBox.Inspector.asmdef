@@ -1,16 +1,16 @@
 {
-    "name": "FrozenBox.Inspector",
-    "references": [
-        "GUID:2741954c1144dda4bb01a71b81796337",
-        "GUID:b7e518b6d08cf694e84b94b7edea0191"
-    ],
-    "includePlatforms": [],
-    "excludePlatforms": [],
-    "allowUnsafeCode": false,
-    "overrideReferences": false,
-    "precompiledReferences": [],
-    "autoReferenced": true,
-    "defineConstraints": [],
-    "versionDefines": [],
-    "noEngineReferences": false
+  "name": "FrozenBox.Inspector",
+  "references": [
+    "GUID:2741954c1144dda4bb01a71b81796337",
+    "GUID:b7e518b6d08cf694e84b94b7edea0191"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
 }

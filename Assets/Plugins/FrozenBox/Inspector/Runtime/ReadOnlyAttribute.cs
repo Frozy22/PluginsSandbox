@@ -1,13 +1,15 @@
-using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 #if UNITY_EDITOR
+using UnityEditor.UIElements;
 using UnityEditor;
 #endif
 
 namespace FrozenBox
 {
-    public class ReadOnlyAttribute : PropertyAttribute { }
+    public class ReadOnlyAttribute : PropertyAttribute
+    {
+    }
 
 #if UNITY_EDITOR
     [CustomPropertyDrawer(typeof(ReadOnlyAttribute))]
@@ -23,7 +25,8 @@ namespace FrozenBox
 
         public override VisualElement CreatePropertyGUI(SerializedProperty property)
         {
-            var root = new PropertyField(property) {
+            var root = new PropertyField(property)
+            {
                 enabledSelf = false
             };
             root.BindProperty(property);
