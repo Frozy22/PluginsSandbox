@@ -10,15 +10,18 @@ namespace FrozenBox.Utils.Runtime
     public static class EditorUtils
     {
         private const string UNITY_EDITOR = "UNITY_EDITOR";
-        
+
         [Conditional(UNITY_EDITOR)]
         public static void SetDirty(Object target)
         {
-            if (Application.isPlaying) {
+            if (Application.isPlaying)
+            {
                 Debug.LogError($"Do not mark as dirty objects in play mode! target: {target}");
                 return;
             }
+#if UNITY_EDITOR
             EditorUtility.SetDirty(target);
+#endif
         }
     }
 }

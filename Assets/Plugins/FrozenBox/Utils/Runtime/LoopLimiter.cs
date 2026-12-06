@@ -9,14 +9,14 @@ namespace FrozenBox.Utils
         private int _currentIndex;
         private readonly int _limit;
 
-        public LoopLimiter(int limit = DEFAULT_LOOP_LIMIT)
+        private LoopLimiter(int limit = DEFAULT_LOOP_LIMIT)
         {
             _currentIndex = 0;
             this._limit = limit;
         }
-        
+
         public static LoopLimiter New(int limit = DEFAULT_LOOP_LIMIT) => new(limit);
-        
+
         public bool Next()
         {
             Assert.AreNotEqual(0, _limit, "Loop limiter has not been initialized");

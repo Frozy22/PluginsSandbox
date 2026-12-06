@@ -24,9 +24,12 @@ namespace FrozenBox.Utils
         static AssetsLibrary()
         {
             var assets = Resources.FindObjectsOfTypeAll<TAsset>();
+            // Resource items must be known on every peer even if no scene currently references them.
+            var loaded = new HashSet<TAsset>(assets);
+            loaded.UnionWith(Resources.LoadAll<TAsset>(string.Empty));
             FrAssert.IsNotNull(assets);
-            Assert.IsTrue(assets.Length > 0);
-            HashedAssets = assets.ToFrozenDictionary(AssetToHash, asset => asset);
+            Assert.IsTrue(loaded.Count > 0);
+            HashedAssets = loaded.ToFrozenDictionary(AssetToHash, asset => asset);
         }
     }
 }
