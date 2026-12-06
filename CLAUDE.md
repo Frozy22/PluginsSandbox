@@ -21,9 +21,8 @@
 - Перед работой с навыками плагина загружать соответствующий навык через Skill
   (`unity:unity-cli` и тематические `unity:*`). Исключение — агент `unity-validator`:
   его стандартная процедура описана в самом агенте.
-- Всегда передавать `--project-path 'D:\_UNITY\_PROJECTS\My project'`
-  и `--caller plugin --skill <имя навыка>` в `unity command`. В пути есть пробел —
-  всегда брать его в кавычки.
+- Всегда передавать `--project-path 'D:\_UNITY\_PROJECTS\PluginsSandbox'`
+  и `--caller plugin --skill <имя навыка>` в `unity command`. Путь брать в кавычки.
 - Для разбора вывода использовать `--format json` и не смешивать stderr со stdout
   (`2>$null` вместо `2>&1`).
 - Быстрая проверка подключения:

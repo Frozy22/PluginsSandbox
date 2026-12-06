@@ -3,7 +3,7 @@
 Это Unity-проект PluginsSandbox — песочница для разработки плагинов `FrozenBox`
 (`Assets/Plugins/FrozenBox/*`: TagsSystem, Inspector, Hierarchy, Serialization, Utils).
 Контроль версий — Git (`https://github.com/Frozy22/PluginsSandbox`, основная ветка `main`).
-Корень проекта: `D:\_UNITY\_PROJECTS\My project`.
+Корень проекта: `D:\_UNITY\_PROJECTS\PluginsSandbox`.
 Общаться с пользователем на русском языке.
 
 ## Язык интерфейсов

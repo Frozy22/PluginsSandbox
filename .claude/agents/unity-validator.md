@@ -27,7 +27,7 @@ model: haiku
 - `unity` (`C:\Users\frozy\AppData\Local\Unity\bin\unity.exe`) вызывать **из Bash**, а не из
   PowerShell: PowerShell 5.1 портит кавычки в аргументах `script eval`. C#-код передавать в
   одинарных кавычках Bash.
-- Каждый вызов: `--project-path 'D:\_UNITY\_PROJECTS\My project'` (в пути пробел — всегда в
+- Каждый вызов: `--project-path 'D:\_UNITY\_PROJECTS\PluginsSandbox'` (путь в
   кавычках) и `--caller plugin --skill unity-cli`. Для разбора — `--format json`, stderr
   отбрасывать `2>/dev/null` (не `2>&1`).
 - Этот файл заменяет чтение навыка `unity:unity-cli` для стандартной процедуры (исключение из
@@ -42,10 +42,10 @@ model: haiku
   PowerShell `Start-Sleep -Seconds 5` (не дольше 10 с за вызов).
 - Длинный JSON `unity status` сокращать: `| grep -o '"state": *"[a-z]*"'`.
 
-Сокращение ниже объявлять в каждом вызове Bash заново (оболочка не сохраняет переменные). Путь
-содержит пробел, поэтому `$U` не использовать без `eval` — проще писать флаги полностью:
+Сокращение ниже объявлять в каждом вызове Bash заново (оболочка не сохраняет переменные). Флаги
+проще писать полностью:
 ```bash
-P='D:\_UNITY\_PROJECTS\My project'
+P='D:\_UNITY\_PROJECTS\PluginsSandbox'
 unity command editor status --project-path "$P" --caller plugin --skill unity-cli --format json 2>/dev/null
 ```
 

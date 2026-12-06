@@ -58,7 +58,7 @@ description: >
   ```
 
 **Запуск.** Через Unity CLI в открытом Editor по навыку `unity:unity-cli`
-(с `--project-path 'D:\_UNITY\_PROJECTS\My project'` и `--caller plugin --skill unity-cli`),
+(с `--project-path 'D:\_UNITY\_PROJECTS\PluginsSandbox'` и `--caller plugin --skill unity-cli`),
 разбирая результат в JSON, или агентом `unity-validator`. Не запускать второй экземпляр Unity
 в batchmode для того же проекта, пока Editor открыт.
 
