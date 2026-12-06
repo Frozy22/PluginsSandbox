@@ -1,5 +1,4 @@
 using System.Linq;
-using FrozenBox.Utils;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -19,15 +18,15 @@ namespace FrozenBox.Serialization.Editor
 
             var helpBox = new HelpBox("", HelpBoxMessageType.Error);
             root.Add(helpBox);
-            
+
             var arrayProperty = property.FindPropertyRelative("_valuePairs");
             var arrayField = new PropertyField(arrayProperty, property.displayName);
             arrayField.BindProperty(arrayProperty);
             root.Add(arrayField);
-            
+
             arrayField.TrackPropertyValue(arrayProperty, HandlePropertyChanged);
             HandlePropertyChanged(arrayProperty);
-            
+
             return root;
 
             void HandlePropertyChanged(SerializedProperty changedProperty)
@@ -47,7 +46,7 @@ namespace FrozenBox.Serialization.Editor
                     {
                         var firstKey = keys[i];
                         var secondKey = keys[j];
-                        
+
                         if (IsEquals(firstKey, secondKey, out var firstString, out var secondString))
                         {
                             helpBox.text = $"Element {i}:[{firstString}] is equals of Element {j}:[{secondString}]";
@@ -57,7 +56,7 @@ namespace FrozenBox.Serialization.Editor
                         }
                     }
                 }
-                
+
                 helpBox.style.display = DisplayStyle.None;
                 helpBox.style.position = Position.Absolute;
             }
@@ -70,7 +69,8 @@ namespace FrozenBox.Serialization.Editor
 
             switch (firstProperty.propertyType)
             {
-                case SerializedPropertyType.Enum: {
+                case SerializedPropertyType.Enum:
+                {
                     if (firstProperty.enumValueIndex == secondProperty.enumValueIndex)
                     {
                         var displayNames = firstProperty.enumDisplayNames;
@@ -85,7 +85,7 @@ namespace FrozenBox.Serialization.Editor
                 {
                     var firstValue = firstProperty.boxedValue;
                     var secondValue = secondProperty.boxedValue;
-                    
+
                     if (firstValue?.Equals(secondValue) ?? secondValue == null)
                     {
                         firstString = firstValue?.ToString() ?? "null";

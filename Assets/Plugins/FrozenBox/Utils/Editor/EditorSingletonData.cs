@@ -78,4 +78,4 @@ namespace FrozenBox.Utils.Editor
         protected virtual string GetDefaultAssetPath() 
             => $"{EditorUtils.GetFolderByPath(GetAssemblyAssetPath())}/Resources/{typeof(T).Name}.asset";
     }
-}
+}

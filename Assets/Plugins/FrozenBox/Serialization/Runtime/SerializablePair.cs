@@ -4,7 +4,8 @@ using System.Collections.Generic;
 namespace FrozenBox.Serialization
 {
     [Serializable]
-    public struct SerializablePair<TKey, TValue> : IEquatable<SerializablePair<TKey, TValue>>, ISerializablePair<TKey, TValue>
+    public struct SerializablePair<TKey, TValue> : IEquatable<SerializablePair<TKey, TValue>>,
+        ISerializablePair<TKey, TValue>
     {
         public TKey Key
         {
@@ -26,16 +27,17 @@ namespace FrozenBox.Serialization
             _key = key;
             _value = value;
         }
-        
+
         public void Deconstruct(out TKey key, out TValue value)
         {
             key = _key;
             value = _value;
         }
-        
+
         public bool Equals(SerializablePair<TKey, TValue> other)
         {
-            return EqualityComparer<TKey>.Default.Equals(_key, other._key) && EqualityComparer<TValue>.Default.Equals(_value, other._value);
+            return EqualityComparer<TKey>.Default.Equals(_key, other._key) &&
+                   EqualityComparer<TValue>.Default.Equals(_value, other._value);
         }
 
         public override bool Equals(object? obj)
@@ -48,10 +50,10 @@ namespace FrozenBox.Serialization
             return HashCode.Combine(_key, _value);
         }
 
-        public static implicit operator SerializablePair<TKey, TValue>(KeyValuePair<TKey, TValue> pair) 
+        public static implicit operator SerializablePair<TKey, TValue>(KeyValuePair<TKey, TValue> pair)
             => new(pair.Key, pair.Value);
-        
-        public static implicit operator KeyValuePair<TKey, TValue>(SerializablePair<TKey, TValue> pair) 
+
+        public static implicit operator KeyValuePair<TKey, TValue>(SerializablePair<TKey, TValue> pair)
             => new(pair.Key, pair.Value);
     }
 }

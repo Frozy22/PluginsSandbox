@@ -122,4 +122,4 @@ namespace Plugins.FrozenBox.Utils.Editor
             SessionState.SetString(CachedPathKey, GlobalObjectId.GetGlobalObjectIdSlow(config).ToString());
         }
     }
-}
+}

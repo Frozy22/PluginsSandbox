@@ -5,10 +5,10 @@ namespace FrozenBox.Utils
 {
     public static class RectExtensions
     {
-        public static Rect WithCenter(this Rect rect, Vector2 center) 
+        public static Rect WithCenter(this Rect rect, Vector2 center)
             => new(rect.position + center - rect.center, rect.size);
-        
-        public static Rect WithSize(this Rect rect, Vector2 size) 
+
+        public static Rect WithSize(this Rect rect, Vector2 size)
             => new(rect.position, size);
 
         public static Rect WithSize(this Rect rect, Vector2 size, Alignment alignment)
@@ -27,14 +27,14 @@ namespace FrozenBox.Utils
                 Alignment.CenterRight => new Vector2(rect.xMin - diffSize.x, rect.yMin - diffSize.y / 2f),
                 _ => throw new ArgumentOutOfRangeException(nameof(alignment), alignment, null)
             };
-            
+
             return new Rect(position, size);
         }
-        
-        public static Rect WithWidth(this Rect rect, float width) 
+
+        public static Rect WithWidth(this Rect rect, float width)
             => new(rect.position, new Vector2(width, rect.height));
-        
-        public static Rect WithWidth(this Rect rect, float width, Alignment alignment) 
-            => rect.WithSize(new  Vector2(width, rect.height), alignment);
+
+        public static Rect WithWidth(this Rect rect, float width, Alignment alignment)
+            => rect.WithSize(new Vector2(width, rect.height), alignment);
     }
 }

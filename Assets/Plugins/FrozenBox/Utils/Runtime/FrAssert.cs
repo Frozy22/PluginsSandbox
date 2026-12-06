@@ -29,7 +29,7 @@ namespace FrozenBox.Utils
         {
             return GetMessage(Format("{0}{1}{2} {3}", failureMessage, Environment.NewLine, ExpectedString, expected));
         }
-        
+
         private static void Fail(string message, string? userMessage)
         {
             throw new AssertionException(message, userMessage);
@@ -57,11 +57,11 @@ namespace FrozenBox.Utils
         }
 
         [Conditional("UNITY_ASSERTIONS")]
-        public static void IsNull<T>(T? value) where T : class 
+        public static void IsNull<T>(T? value) where T : class
             => Assert.IsNull(value);
 
         [Conditional("UNITY_ASSERTIONS")]
-        public static void IsNull<T>(T? value, string message) where T : class 
+        public static void IsNull<T>(T? value, string message) where T : class
             => Assert.IsNull(value, message);
 
         /// <summary>
@@ -70,15 +70,15 @@ namespace FrozenBox.Utils
         /// <param name="value">The Object or type being checked for.</param>
         /// <param name="message">The string used to describe the Assert.</param>
         [Conditional("UNITY_ASSERTIONS")]
-        public static void IsNull(Object? value, string message) 
+        public static void IsNull(Object? value, string message)
             => Assert.IsNull(value, message);
 
         [Conditional("UNITY_ASSERTIONS")]
-        public static void IsNotNull<T>([NotNull] T? value) where T : class 
+        public static void IsNotNull<T>([NotNull] T? value) where T : class
             => Assert.IsNotNull(value, null);
 
         [Conditional("UNITY_ASSERTIONS")]
-        public static void IsNotNull<T>([NotNull] T? value, string message) where T : class 
+        public static void IsNotNull<T>([NotNull] T? value, string message) where T : class
             => Assert.IsNotNull(value, message);
 
         /// <summary>
@@ -87,13 +87,13 @@ namespace FrozenBox.Utils
         /// <param name="value">The Object or type being checked for.</param>
         /// <param name="message">The string used to describe the Assert.</param>
         [Conditional("UNITY_ASSERTIONS")]
-        public static void IsNotNull([NotNull] Object? value, string message) 
+        public static void IsNotNull([NotNull] Object? value, string message)
             => Assert.IsNotNull(value, message);
 
         [Conditional("UNITY_ASSERTIONS")]
         public static void IsNotNull<T>([NotNull] T? value) where T : unmanaged
             => Assert.IsTrue(value.HasValue, null);
-        
+
         [Conditional("UNITY_ASSERTIONS")]
         public static void IsNull<T>(T? value) where T : unmanaged
             => Assert.IsFalse(value.HasValue, null);

@@ -16,7 +16,7 @@ namespace FrozenBox.Utils
             public readonly bool IsValid => !IsEmpty && HashedAssets.ContainsKey(Hash);
 
             public int Hash;
-            
+
             public readonly TAsset Get()
             {
                 Assert.IsTrue(IsValid, $"Reference[{Hash}] of type {typeof(TAsset).Name} is not valid.");
@@ -26,14 +26,16 @@ namespace FrozenBox.Utils
             public readonly bool TryGet(out TAsset asset) => HashedAssets.TryGetValue(Hash, out asset);
             public void Set(TAsset asset) => Hash = AssetToHash(asset);
 
-            public Reference(TAsset asset) {
+            public Reference(TAsset asset)
+            {
                 Hash = AssetToHash(asset);
             }
 
-            public Reference(int hash) {
+            public Reference(int hash)
+            {
                 Hash = hash;
             }
-            
+
             public bool Equals(Reference other) => Hash == other.Hash;
             public override bool Equals(object? obj) => obj is Reference other && Equals(other);
             public override int GetHashCode() => Hash;

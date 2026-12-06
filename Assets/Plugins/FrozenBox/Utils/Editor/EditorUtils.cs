@@ -14,8 +14,8 @@ namespace FrozenBox.Utils.Editor
 
         public static string GetFolderByPath(string assetPath)
         {
-            return AssetDatabase.IsValidFolder(assetPath) 
-                ? assetPath 
+            return AssetDatabase.IsValidFolder(assetPath)
+                ? assetPath
                 : assetPath[..assetPath.LastIndexOf('/')];
         }
     }

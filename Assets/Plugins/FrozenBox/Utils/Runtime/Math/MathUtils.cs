@@ -8,8 +8,9 @@ namespace FrozenBox.Utils.Math
     [BurstCompile]
     public static class MathUtils
     {
-        [BurstCompile] [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        public static bool Approximately(float a, float b) 
+        [BurstCompile]
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public static bool Approximately(float a, float b)
             => math.abs(a - b) < math.EPSILON;
 
         [BurstCompile]
@@ -26,12 +27,12 @@ namespace FrozenBox.Utils.Math
                 _ => throw new ArgumentOutOfRangeException(nameof(compareOperator), compareOperator, null)
             };
         }
-        
+
         [BurstCompile]
         public static bool Compare(float a, float b, CompareOperator compareOperator)
         {
             var isEqual = Approximately(a, b);
-            
+
             return compareOperator switch
             {
                 CompareOperator.Equals => isEqual,
@@ -43,7 +44,7 @@ namespace FrozenBox.Utils.Math
                 _ => throw new ArgumentOutOfRangeException(nameof(compareOperator), compareOperator, null)
             };
         }
-        
+
         [BurstCompile]
         public static float Round(float value, int decimals)
         {

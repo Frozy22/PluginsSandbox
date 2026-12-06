@@ -13,7 +13,8 @@ namespace FrozenBox.Inspector.Editor
                 .Until(() => isInited).Every(period);
         }
 
-        public static void ScheduledFindRoot(this VisualElement visualElement, Action<VisualElement> onFoundRoot, int period = 10, int timeout = 1000, Action? onTimedOut = null)
+        public static void ScheduledFindRoot(this VisualElement visualElement, Action<VisualElement> onFoundRoot,
+            int period = 10, int timeout = 1000, Action? onTimedOut = null)
         {
             VisualElement? inspectorRoot = null;
             var currentTime = 0;
@@ -29,7 +30,7 @@ namespace FrozenBox.Inspector.Editor
                     schedule.Pause();
                     return;
                 }
-                
+
                 inspectorRoot = visualElement.QAncestor(null, "unity-inspector-main-container");
 
                 if (inspectorRoot != null)
@@ -38,10 +39,9 @@ namespace FrozenBox.Inspector.Editor
                     schedule.Pause();
                     return;
                 }
-                
+
                 currentTime += period;
             }
-            
         }
     }
 }

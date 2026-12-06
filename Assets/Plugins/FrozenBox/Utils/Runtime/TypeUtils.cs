@@ -11,20 +11,27 @@ namespace FrozenBox.Utils.Runtime
             var result = new List<Type>();
             Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
 
-            foreach (var assembly in assemblies) {
+            foreach (var assembly in assemblies)
+            {
                 Type[]? types = null;
 
-                try {
+                try
+                {
                     types = assembly.GetTypes();
-                }catch (ReflectionTypeLoadException e) {
+                }
+                catch (ReflectionTypeLoadException e)
+                {
                     types = e.Types;
-                }catch (Exception) {
+                }
+                catch (Exception)
+                {
                     continue;
                 }
 
                 if (types == null) continue;
 
-                foreach (var type in types) {
+                foreach (var type in types)
+                {
                     if (!type.IsClass || type.IsAbstract) continue;
                     if (baseType.IsAssignableFrom(type) && type != baseType) result.Add(type);
                 }

@@ -87,4 +87,4 @@ namespace FrozenBox.Inspector.Editor.ComponentsManager
 
         IEnumerator IEnumerable.GetEnumerator() => GetEnumerator();
     }
-}
+}

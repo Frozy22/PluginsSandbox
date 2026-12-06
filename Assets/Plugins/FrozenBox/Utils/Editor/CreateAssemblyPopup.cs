@@ -12,14 +12,14 @@ namespace FrozenBox.Utils.Editor
         {
             OpenPopup(new Vector2(396, 96));
         }
-        
+
         protected override void CreateGuiInner(TemplateContainer container)
         {
             var nameField = container.Q<TextField>("NameField");
             var isEditorToggle = rootVisualElement.Q<Toggle>("IsEditorToggle");
             var createButton = container.Q<Button>("CreateButton");
             var cancelButton = container.Q<Button>("CancelButton");
-            
+
             nameField.RegisterCallback<KeyUpEvent>(evt =>
             {
                 switch (evt.keyCode)
@@ -28,7 +28,7 @@ namespace FrozenBox.Utils.Editor
                         createButton.Focus();
                         evt.StopImmediatePropagation();
                         break;
-                    
+
                     case KeyCode.Escape:
                         HandleCancelButtonClicked();
                         evt.StopImmediatePropagation();
@@ -37,7 +37,7 @@ namespace FrozenBox.Utils.Editor
             });
 
             FrAssert.IsNotNull(ContextFolder, "ContextFolder is null.");
-            
+
             switch (ContextFolder[ContextFolder.LastIndexOf('/')..])
             {
                 case "/Editor":
@@ -50,7 +50,7 @@ namespace FrozenBox.Utils.Editor
                     isEditorToggle.value = false;
                     break;
             }
-            
+
             nameField.value = ContextFolder[(ContextFolder.IndexOf('/') + 1)..].Replace('/', '.');
 
             createButton.clicked += HandleCreateButtonClicked;
@@ -62,7 +62,7 @@ namespace FrozenBox.Utils.Editor
                     evt.StopImmediatePropagation();
                 }
             });
-            
+
             cancelButton.clicked += HandleCancelButtonClicked;
             cancelButton.RegisterCallback<KeyDownEvent>(evt =>
             {
@@ -72,7 +72,7 @@ namespace FrozenBox.Utils.Editor
                     evt.StopImmediatePropagation();
                 }
             });
-            
+
             nameField.Focus();
         }
 

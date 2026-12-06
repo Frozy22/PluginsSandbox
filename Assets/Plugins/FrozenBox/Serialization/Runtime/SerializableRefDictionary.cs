@@ -5,16 +5,15 @@ using UnityEngine;
 namespace FrozenBox.Serialization
 {
     [Serializable]
-    public class SerializableRefDictionary<TKey, TValue> : SerializableDictionary<TKey, TValue, SerializableRefDictionary<TKey, TValue>.SerializablePair>
+    public class SerializableRefDictionary<TKey, TValue> : SerializableDictionary<TKey, TValue,
+        SerializableRefDictionary<TKey, TValue>.SerializablePair>
     {
         [Serializable]
         public struct SerializablePair : ISerializablePair<TKey, TValue>
         {
-            [SerializeField]
-            private TKey _key;
-            
-            [SerializeReference]
-            private TValue _value;
+            [SerializeField] private TKey _key;
+
+            [SerializeReference] private TValue _value;
 
             public TKey Key
             {

@@ -12,7 +12,7 @@ namespace FrozenBox.Utils
             set
             {
                 _changeFlag = -1;
-                
+
                 if (value > Max)
                 {
                     _minField.SetValueWithoutNotify(Max);
@@ -20,7 +20,7 @@ namespace FrozenBox.Utils
                     _changeFlag = 0;
                     return;
                 }
-                
+
                 this.value = new FloatRange(value, Max);
                 _changeFlag = 0;
             }
@@ -33,7 +33,7 @@ namespace FrozenBox.Utils
             set
             {
                 _changeFlag = 1;
-                
+
                 if (value < Min)
                 {
                     _maxField.SetValueWithoutNotify(Min);
@@ -41,26 +41,28 @@ namespace FrozenBox.Utils
                     _changeFlag = 0;
                     return;
                 }
-                
+
                 this.value = new FloatRange(Min, value);
                 _changeFlag = 0;
             }
         }
-        
+
         private readonly FloatField _minField;
         private readonly FloatField _maxField;
         private int _changeFlag;
 
-        public FloatRangeField() : this(null) { }
+        public FloatRangeField() : this(null)
+        {
+        }
 
         public FloatRangeField(string? label) : base(label, new VisualElement())
         {
             AddToClassList("unity-composite-field");
-            
+
             var inputContainer = this.Q<VisualElement>(className: inputUssClassName);
             inputContainer.style.flexDirection = FlexDirection.Row;
             inputContainer.AddToClassList("unity-composite-field__input");
-            
+
             _minField = new FloatField("Min")
             {
                 bindingPath = "Min"
@@ -86,20 +88,20 @@ namespace FrozenBox.Utils
             _maxField.RegisterValueChangedCallback(evt => Max = evt.newValue);
             inputContainer.Add(_maxField);
         }
-        
+
         protected override void UpdateMixedValueContent()
         {
             _minField.showMixedValue = this.showMixedValue;
             _maxField.showMixedValue = this.showMixedValue;
         }
-        
+
         public override void SetValueWithoutNotify(FloatRange newValue)
         {
             base.SetValueWithoutNotify(newValue);
-            
+
             if (_changeFlag < 1)
                 _minField.SetValueWithoutNotify(newValue.Min);
-            
+
             if (_changeFlag > -1)
                 _maxField.SetValueWithoutNotify(newValue.Max);
         }

@@ -7,7 +7,7 @@ namespace FrozenBox.Utils.Editor
     {
         public static bool TryGetContextPath([NotNullWhen(true)] out string? path)
         {
-            foreach(var guid in Selection.assetGUIDs)
+            foreach (var guid in Selection.assetGUIDs)
             {
                 var assetPath = AssetDatabase.GUIDToAssetPath(guid);
                 path = EditorUtils.GetFolderByPath(assetPath);

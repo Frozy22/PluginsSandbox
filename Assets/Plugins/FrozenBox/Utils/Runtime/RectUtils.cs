@@ -20,7 +20,7 @@ namespace FrozenBox.Utils
                 Alignment.CenterRight => new Vector2(position.x - size.x, position.y - size.y / 2f),
                 _ => throw new ArgumentOutOfRangeException(nameof(alignment), alignment, null)
             };
-            
+
             return new Rect(resultPosition, size);
         }
     }

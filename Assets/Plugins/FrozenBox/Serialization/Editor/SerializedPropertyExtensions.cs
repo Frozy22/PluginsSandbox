@@ -12,7 +12,7 @@ namespace FrozenBox.Serialization.Editor
         {
             return property.propertyType switch
             {
-                SerializedPropertyType.ObjectReference or SerializedPropertyType.ExposedReference 
+                SerializedPropertyType.ObjectReference or SerializedPropertyType.ExposedReference
                     => property.objectReferenceValue != null,
                 SerializedPropertyType.ManagedReference => property.managedReferenceValue != null,
                 SerializedPropertyType.String => !string.IsNullOrWhiteSpace(property.stringValue),
@@ -32,19 +32,21 @@ namespace FrozenBox.Serialization.Editor
             property.arraySize++;
             return property.GetArrayElementAtIndex(property.arraySize - 1);
         }
-        
+
         public static IEnumerable<SerializedProperty> GetArrayElements(this SerializedProperty property)
         {
             Assert.IsTrue(property.isArray, "Property is not an array.");
-            
+
             for (var i = 0; i < property.arraySize; i++)
                 yield return property.GetArrayElementAtIndex(i);
         }
-        
-        public static IEnumerable<SerializedProperty> FindPropertyRelative(this IEnumerable<SerializedProperty> properties, string childPath) 
+
+        public static IEnumerable<SerializedProperty> FindPropertyRelative(
+            this IEnumerable<SerializedProperty> properties, string childPath)
             => properties.Select(property => property.FindPropertyRelative(childPath));
-        
-        public static IEnumerable<SerializedProperty> GetAllChildren(this SerializedProperty property, bool useEndProperty)
+
+        public static IEnumerable<SerializedProperty> GetAllChildren(this SerializedProperty property,
+            bool useEndProperty)
         {
             var iterator = property.Copy();
             var endProperty = useEndProperty ? iterator.GetEndProperty() : null;
@@ -57,7 +59,8 @@ namespace FrozenBox.Serialization.Editor
             }
         }
 
-        public static IEnumerable<SerializedProperty> GetVisibleChildren(this SerializedProperty property, bool useEndProperty)
+        public static IEnumerable<SerializedProperty> GetVisibleChildren(this SerializedProperty property,
+            bool useEndProperty)
         {
             var iterator = property.Copy();
             var endProperty = useEndProperty ? iterator.GetEndProperty() : null;

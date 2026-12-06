@@ -9,7 +9,7 @@ namespace FrozenBox.Utils
     {
         private readonly LinkedList<KeyValuePair<TKey, TValue>> _list;
         private readonly Dictionary<TKey, LinkedListNode<KeyValuePair<TKey, TValue>>> _dictionary;
-        
+
         public int Count => _list.Count;
         public int Capacity { get; }
 
@@ -24,20 +24,20 @@ namespace FrozenBox.Utils
         {
             if (_dictionary.TryGetValue(key, out var node))
             {
-                node.Value = new KeyValuePair<TKey,TValue>(key, value);
+                node.Value = new KeyValuePair<TKey, TValue>(key, value);
                 _list.Remove(node);
                 _list.AddFirst(node);
                 return;
             }
-            
+
             if (_dictionary.Count >= Capacity)
             {
                 var lastKey = _list.Last.Value.Key;
                 _list.RemoveLast();
                 _dictionary.Remove(lastKey);
             }
-            
-            var addedNode = _list.AddFirst(new KeyValuePair<TKey,TValue>(key, value));
+
+            var addedNode = _list.AddFirst(new KeyValuePair<TKey, TValue>(key, value));
             _dictionary.Add(key, addedNode);
         }
 
@@ -48,7 +48,7 @@ namespace FrozenBox.Utils
                 _list.Remove(node);
                 return true;
             }
-            
+
             return false;
         }
 
@@ -60,7 +60,7 @@ namespace FrozenBox.Utils
                 value = node.Value.Value;
                 return true;
             }
-            
+
             value = default;
             return false;
         }
@@ -85,10 +85,10 @@ namespace FrozenBox.Utils
             _dictionary.Clear();
         }
 
-        public IEnumerator<KeyValuePair<TKey, TValue>> GetEnumerator() 
+        public IEnumerator<KeyValuePair<TKey, TValue>> GetEnumerator()
             => _list.GetEnumerator();
 
-        IEnumerator IEnumerable.GetEnumerator() 
+        IEnumerator IEnumerable.GetEnumerator()
             => GetEnumerator();
     }
 }

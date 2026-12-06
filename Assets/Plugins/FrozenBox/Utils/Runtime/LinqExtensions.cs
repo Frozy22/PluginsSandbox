@@ -9,14 +9,14 @@ namespace FrozenBox.Utils
         public static bool OnlyOne<T>(this IEnumerable<T> source, Func<T, bool> predicate)
         {
             var actuallyFound = false;
-            
+
             foreach (var value in source)
             {
                 if (predicate(value))
                 {
                     if (actuallyFound)
                         return false;
-                    
+
                     actuallyFound = true;
                 }
             }

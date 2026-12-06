@@ -9,7 +9,7 @@ namespace FrozenBox.Utils.Editor
         {
             var mainWindow = EditorGUIUtility.GetMainWindowPosition();
             var center = mainWindow.position + mainWindow.size / 2f;
-    
+
             editorWindow.position = editorWindow.position.WithCenter(center);
         }
     }

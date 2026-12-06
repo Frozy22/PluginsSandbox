@@ -7,14 +7,14 @@ namespace FrozenBox.Serialization
     {
         public TKey Key { get; set; }
         public TValue Value { get; set; }
-        
-        bool IEquatable<ISerializablePair<TKey, TValue>>.Equals(ISerializablePair<TKey, TValue> other) 
+
+        bool IEquatable<ISerializablePair<TKey, TValue>>.Equals(ISerializablePair<TKey, TValue> other)
             => EqualityComparer<TKey>.Default.Equals(Key, other.Key);
 
-        public bool Equals(object obj) 
+        public bool Equals(object obj)
             => obj is ISerializablePair<TKey, TValue> other && Equals(other);
 
-        public int GetHashCode() 
+        public int GetHashCode()
             => EqualityComparer<TKey>.Default.GetHashCode(Key);
     }
 }

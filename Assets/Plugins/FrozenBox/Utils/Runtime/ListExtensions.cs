@@ -8,7 +8,7 @@ namespace FrozenBox.Utils
     {
         public static bool IsEmpty(this ICollection collection) => collection.Count == 0;
         public static bool IsNotEmpty(this ICollection collection) => collection.Count > 0;
-        
+
         public static void Shuffle<T>(this IList<T> list)
         {
             for (var i = 0; i < list.Count; i++)

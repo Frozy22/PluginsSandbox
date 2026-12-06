@@ -239,4 +239,4 @@ namespace FrozenBox.Utils
             return DistanceOnLine(start, end, point) / length;
         }*/
     }
-}
+}
