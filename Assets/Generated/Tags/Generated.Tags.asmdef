@@ -1,0 +1,19 @@
+{
+    "name": "Generated.Tags",
+    "rootNamespace": "",
+    "references": [
+        "FrozenBox.TagsSystem",
+        "Unity.Entities",
+        "Unity.Entities.Hybrid",
+        "Unity.NetCode",
+        "Unity.Burst",
+        "Unity.Collections",
+        "Unity.Mathematics",
+        "Unity.Transport"
+    ],
+    "autoReferenced": true,
+    "versionDefines": [
+        { "name": "com.unity.entities", "expression": "", "define": "HAS_ENTITIES" },
+        { "name": "com.unity.netcode", "expression": "", "define": "HAS_NETCODE_ENTITIES" }
+    ]
+}

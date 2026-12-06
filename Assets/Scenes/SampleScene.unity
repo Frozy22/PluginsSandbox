@@ -417,6 +417,9 @@ MonoBehaviour:
   blendDistance: 0
   weight: 1
   sharedProfile: {fileID: 11400000, guid: 10fc4df2da32a41aaa32d77bc913491c, type: 2}
+  m_SceneObjectReference:
+    m_OverrideState: 0
+    m_Value: {fileID: 0}
 --- !u!4 &832575519
 Transform:
   m_ObjectHideFlags: 0
@@ -476,17 +479,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7ab649a9bb0a48d599327a29d9ba9ec1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DefaultNamespace.TestTags
-  _tagHandle:
-    _source: {fileID: 11400000, guid: fecc72f5d8a638440b5bd27221952b58, type: 2}
-    _index: 5
-  _flagsHandle:
-    _source: {fileID: 11400000, guid: d511e91006f800649ab0f1e2fd218f8f, type: 2}
-    _flags: 1048643
-  _tagsStore:
-    _valuePairs:
-    - _value:
-        _source: {fileID: 11400000, guid: fecc72f5d8a638440b5bd27221952b58, type: 2}
-        _flags: 77
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

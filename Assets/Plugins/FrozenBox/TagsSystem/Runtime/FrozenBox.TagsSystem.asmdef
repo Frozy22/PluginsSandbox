@@ -4,8 +4,8 @@
     "references": [
         "GUID:b7e518b6d08cf694e84b94b7edea0191",
         "GUID:1491147abca9d7d4bb7105af628b223e",
-        "GUID:2741954c1144dda4bb01a71b81796337",
-        "GUID:c71612acbe346a344abbc0dcfdf4f0bd"
+        "GUID:734d92eba21c94caba915361bd5ac177",
+        "GUID:8819f35a0fc84499b990e90a4ca1911f"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -21,9 +21,14 @@
             "define": "HAS_NETCODE_GO"
         },
         {
-            "name": "com.cysharp.zlinq",
+            "name": "com.unity.entities",
             "expression": "",
-            "define": "HAS_ZLINQ"
+            "define": "HAS_ENTITIES"
+        },
+        {
+            "name": "com.unity.netcode",
+            "expression": "",
+            "define": "HAS_NETCODE_ENTITIES"
         }
     ],
     "noEngineReferences": false

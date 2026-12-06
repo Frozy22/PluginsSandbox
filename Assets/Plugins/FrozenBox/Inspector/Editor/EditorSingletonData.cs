@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEditorInternal;
@@ -29,8 +30,10 @@ namespace FrozenBox.Utils.Editor
                 var instance = AssetDatabase.LoadAssetAtPath<T>(path);
                 var defaultPath = instance.GetDefaultAssetPath();
 
-                if (path != defaultPath)
+                if (path != defaultPath) {
+                    CreateDirectoryFromAssetPath(defaultPath);
                     AssetDatabase.MoveAsset(path, defaultPath);
+                }
                 
                 return instance;
             }
@@ -38,6 +41,7 @@ namespace FrozenBox.Utils.Editor
             {
                 var instance = CreateInstance<T>();
                 var defaultPath = instance.GetDefaultAssetPath();
+                CreateDirectoryFromAssetPath(defaultPath);
                 AssetDatabase.CreateAsset(instance, defaultPath);
 
                 if (EditorUtility.DisplayDialog("Created new Singleton Instance.",
@@ -53,13 +57,22 @@ namespace FrozenBox.Utils.Editor
         
         protected static string GetAssemblyAssetPath()
         {
-            var location = typeof(T).Assembly.Location;
-            var name = location[(location.LastIndexOf('\\') + 1)..location.LastIndexOf(".dll", StringComparison.Ordinal)];
+            var location = typeof(T).Assembly.GetLoadedAssemblyPath();
+            var name = location[(location.LastIndexOf(Path.DirectorySeparatorChar) + 1)..location.LastIndexOf(".dll", StringComparison.Ordinal)];
             
             var assetGuid = AssetDatabase.FindAssets($"t:{nameof(AssemblyDefinitionAsset)} {name}").FirstOrDefault();
             Assert.IsNotNull(assetGuid, "Failed to find assembly asset.");
             
             return AssetDatabase.GUIDToAssetPath(assetGuid);
+        }
+        
+        public static void CreateDirectoryFromAssetPath(string assetPath)
+        {
+            string? directoryPath = Path.GetDirectoryName(assetPath);
+            if (directoryPath == null || Directory.Exists(directoryPath)) return;
+            
+            Directory.CreateDirectory(directoryPath);
+            AssetDatabase.Refresh();
         }
 
         protected virtual string GetDefaultAssetPath() 

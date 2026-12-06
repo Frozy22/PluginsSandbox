@@ -16,7 +16,7 @@ namespace FrozenBox.Inspector.Editor.ComponentsManager
         ILRUCache<GlobalObjectId, string>, ISerializationCallbackReceiver
     {
         [SerializeField]
-        private List<SerializablePair<string, string>> _hiddenComponents = new();
+        private Dictionary<string, string> _hiddenComponents = new();
 
         public int Count => _hiddenComponentsCache.Count;
         public int Capacity => _hiddenComponentsCache.Capacity;
@@ -25,17 +25,14 @@ namespace FrozenBox.Inspector.Editor.ComponentsManager
         
         public void OnBeforeSerialize()
         {
-            _hiddenComponents.Clear();
-            _hiddenComponents.AddRange(_hiddenComponentsCache
-                .Select(pair => new SerializablePair<string, string>(pair.Key.ToString(), pair.Value)));
+            _hiddenComponents = _hiddenComponentsCache.ToDictionary(pair => pair.Key.ToString(), pair => pair.Value);
         }
 
         public void OnAfterDeserialize()
         {
             _hiddenComponentsCache.Clear();
             
-            foreach (var (key, value) in _hiddenComponents)
-            {
+            foreach (var (key, value) in _hiddenComponents) {
                 if (GlobalObjectId.TryParse(key, out var objectId))
                     _hiddenComponentsCache.Add(objectId, value);
             }

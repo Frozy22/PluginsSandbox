@@ -19,7 +19,7 @@ namespace Plugins.FrozenBox.Utils.Editor
             UnityEditor.Editor? inlineEditor = null;
             var isExpanded = true;
             
-            return new SettingsProvider("Project/TagsSystem", SettingsScope.Project)
+            return new SettingsProvider(settingsPath, SettingsScope.Project)
             {
                 guiHandler = (searchContext) =>
                 {

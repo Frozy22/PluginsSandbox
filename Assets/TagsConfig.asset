@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 53327f0287704c4b88f5f5f1428cd0a5, type: 3}
+  m_Script: {fileID: 11500000, guid: 5218489e73cb4edf9148ba4296414161, type: 3}
   m_Name: TagsConfig
   m_EditorClassIdentifier: FrozenBox.TagsSystem::FrozenBox.TagsSystem.TagsConfig
   _sources:
-  - {fileID: 11400000, guid: d511e91006f800649ab0f1e2fd218f8f, type: 2}
-  - {fileID: 11400000, guid: fecc72f5d8a638440b5bd27221952b58, type: 2}
+  - {fileID: 11400000, guid: ec8e54fd24203764892634179d71ef67, type: 2}
+  - {fileID: 11400000, guid: 52d8e65fbf97b4c48b89fbd0effba746, type: 2}

@@ -1,0 +1,5 @@
+root = true
+
+[*.cs]
+# Отключаем устаревшую проверку Rider, так как используем [AutoStaticsCleanup] из Unity 6.5+
+dotnet_diagnostic.UDR0001.severity = none

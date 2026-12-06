@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c4e8ccbe92ac41719694ea77f33ee606, type: 3}
+  m_Name: New TagsSource 1
+  m_EditorClassIdentifier: FrozenBox.TagsSystem::FrozenBox.TagsSystem.TagsSource
+  _sourceId:
+    _value: 3750528941
+  _tags:
+  - Guid:
+      _hi: 5533484451030547448
+      _lo: 10428979924197349293
+    ParentGuid:
+      _hi: 0
+      _lo: 0
+    Name: NewTag
+    Index: 0
+  - Guid:
+      _hi: 5432551617659662550
+      _lo: 9666545682567115192
+    ParentGuid:
+      _hi: 0
+      _lo: 0
+    Name: NewTag1
+    Index: 1
+  - Guid:
+      _hi: 5307822171549483124
+      _lo: 14908049493946608528
+    ParentGuid:
+      _hi: 5432551617659662550
+      _lo: 9666545682567115192
+    Name: NewTag2
+    Index: 2
+  - Guid:
+      _hi: 5380420832400924310
+      _lo: 9184721185721503934
+    ParentGuid:
+      _hi: 5432551617659662550
+      _lo: 9666545682567115192
+    Name: NewTag4
+    Index: 4
+  - Guid:
+      _hi: 4978395827184512620
+      _lo: 11986745417033225382
+    ParentGuid:
+      _hi: 5432551617659662550
+      _lo: 9666545682567115192
+    Name: NewTag3
+    Index: 3
+  - Guid:
+      _hi: 5360681249846754971
+      _lo: 11509572266229919386
+    ParentGuid:
+      _hi: 5432551617659662550
+      _lo: 9666545682567115192
+    Name: Test
+    Index: 6
+  _nextIndex: 7
+  _retiredIndices: 05000000i
+  _generateCode: 1
+  _className: NewTagsSource1Tags
+  _namespace: 
+  _generateEcsComponent: 0

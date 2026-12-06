@@ -1,0 +1,28 @@
+{
+    "name": "FrozenBox.TagsSystem.Tests",
+    "rootNamespace": "FrozenBox.TagsSystem.Tests",
+    "references": [
+        "FrozenBox.TagsSystem",
+        "FrozenBox.TagsSystem.Editor",
+        "Unity.Netcode.Runtime",
+        "Unity.Collections"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.netcode.gameobjects",
+            "expression": "",
+            "define": "HAS_NETCODE_GO"
+        },
+        {
+            "name": "com.unity.entities",
+            "expression": "",
+            "define": "HAS_ENTITIES"
+        }
+    ]
+}
