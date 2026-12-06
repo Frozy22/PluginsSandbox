@@ -6,19 +6,19 @@ using UnityEngine.UIElements;
 
 namespace FrozenBox.TagsSystem.Editor
 {
-    /// <summary>Source field, a searchable "add/remove tag" dropdown and a list of the selected tags.</summary>
+    /// <summary>Source field and a searchable "add/remove tag" dropdown showing the number of selected tags (names in the tooltip).</summary>
     [CustomPropertyDrawer(typeof(FlagsReference))]
     public sealed class FlagsReferenceDrawer : PropertyDrawer
     {
+        internal const string NothingText = "Nothing";
+
         public override VisualElement CreatePropertyGUI(SerializedProperty property)
         {
             var sourceProperty = property.FindPropertyRelative("_source");
             var tagsProperty = property.FindPropertyRelative("_tags");
 
-            var root = new VisualElement();
             var field = new TagFieldRow(preferredLabel);
             var input = field.Input;
-            root.Add(field);
 
             var sourceField = new ObjectField { objectType = typeof(TagsSource), allowSceneObjects = false };
             sourceField.style.flexGrow = 1;
@@ -26,15 +26,15 @@ namespace FrozenBox.TagsSystem.Editor
             sourceField.BindProperty(sourceProperty);
             input.Add(sourceField);
 
-            var editButton = new Button { tooltip = "Add or remove tags" };
+            var editButton = new Button();
             editButton.style.flexGrow = 1;
             editButton.style.flexBasis = 0;
+            editButton.style.minWidth = 0;
             editButton.style.unityTextAlign = TextAnchor.MiddleLeft;
+            editButton.style.overflow = Overflow.Hidden;
+            editButton.style.whiteSpace = WhiteSpace.NoWrap;
+            editButton.style.textOverflow = TextOverflow.Ellipsis;
             input.Add(editButton);
-
-            var list = new VisualElement();
-            list.style.marginLeft = 18;
-            root.Add(list);
 
             editButton.clicked += () =>
             {
@@ -46,33 +46,43 @@ namespace FrozenBox.TagsSystem.Editor
 
             void Refresh()
             {
-                list.Clear();
                 var source = sourceProperty.objectReferenceValue as TagsSource;
                 var mixed = sourceProperty.hasMultipleDifferentValues || tagsProperty.hasMultipleDifferentValues;
                 editButton.SetEnabled(source != null && !sourceProperty.hasMultipleDifferentValues);
                 if (mixed)
                 {
                     editButton.text = "—";
+                    editButton.tooltip = "Mixed values";
+                    editButton.style.color = StyleKeyword.Null;
                     return;
                 }
 
                 var guids = ReadAll(tagsProperty);
-                editButton.text = guids.Count == 0 ? "Nothing" : $"{guids.Count} tag(s)";
-                foreach (var guid in guids)
-                {
-                    var row = new VisualElement { style = { flexDirection = FlexDirection.Row, alignItems = Align.Center } };
-                    var label = new Label(TagGuidProperty.Describe(source, guid, out var missing)) { style = { flexGrow = 1 } };
-                    if (missing) label.style.color = new Color(0.9f, 0.35f, 0.35f);
-                    row.Add(label);
-                    var captured = guid;
-                    row.Add(new Button(() => Toggle(tagsProperty, captured)) { text = "×", tooltip = "Remove" });
-                    list.Add(row);
-                }
+                var names = Describe(source, guids, out var anyMissing);
+                editButton.text = guids.Count == 0 ? NothingText : $"{guids.Count} tag(s)";
+                editButton.tooltip = guids.Count == 0 ? "Add or remove tags" : names.Replace(", ", "\n");
+                editButton.style.color = anyMissing ? new StyleColor(new Color(0.9f, 0.35f, 0.35f)) : StyleKeyword.Null;
             }
 
-            root.TrackPropertyValue(property, _ => Refresh());
+            field.TrackPropertyValue(property, _ => Refresh());
             Refresh();
-            return root;
+            return field;
+        }
+
+        /// <summary>Selected tag names joined by ", ", or <see cref="NothingText"/> when empty.</summary>
+        internal static string Describe(TagsSource? source, List<TagGuid> guids, out bool anyMissing)
+        {
+            anyMissing = false;
+            if (guids.Count == 0) return NothingText;
+
+            var names = new string[guids.Count];
+            for (var i = 0; i < guids.Count; i++)
+            {
+                names[i] = TagGuidProperty.Describe(source, guids[i], out var missing);
+                anyMissing |= missing;
+            }
+
+            return string.Join(", ", names);
         }
 
         private static List<TagGuid> ReadAll(SerializedProperty tagsProperty)
