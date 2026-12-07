@@ -2,7 +2,7 @@
 
 Это Unity-проект PluginsSandbox — песочница для разработки плагинов `FrozenBox`
 (`Assets/Plugins/FrozenBox/*`: TagsSystem, Inspector, Hierarchy, Serialization, Utils,
-Signals, Fsm, Networking, StatsSystem, SaveSystem, Trackers, PhysicsTools, Timers, Scanning).
+Signals, Fsm, Networking, StatsSystem, SaveSystem, Trackers, PhysicsTools, Timers, Scanning, Perforce).
 Контроль версий — Git (`https://github.com/Frozy22/PluginsSandbox`, основная ветка `main`).
 Все модули, кроме Hierarchy, а также встроенный пакет `Packages/com.harumaro.ugizmo` (UGizmo с
 локальными исправлениями, нужен PhysicsTools) подключены из Perforce `//IsleSurvival/main` через

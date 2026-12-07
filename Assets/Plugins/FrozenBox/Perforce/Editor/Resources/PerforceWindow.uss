@@ -1,0 +1,143 @@
+/* Layout and accents of the Perforce window; colors of controls come from the Editor theme. */
+
+.p4-content {
+    padding: 4px 8px 8px 8px;
+}
+
+.p4-toolbar-spacer {
+    flex-grow: 1;
+}
+
+/* Status card */
+
+.p4-card {
+    background-color: var(--unity-colors-helpbox-background);
+    border-width: 1px;
+    border-color: var(--unity-colors-helpbox-border);
+    border-radius: 3px;
+    padding: 6px 8px;
+    margin-top: 6px;
+}
+
+.p4-status {
+    flex-direction: row;
+    align-items: center;
+    border-left-width: 3px;
+}
+
+.p4-status--ok { border-left-color: #4caf50; }
+.p4-status--behind { border-left-color: #e0a030; }
+.p4-status--error { border-left-color: #e05050; }
+.p4-status--busy { border-left-color: #5a9fd4; }
+
+.p4-status-text {
+    flex-grow: 1;
+    flex-shrink: 1;
+}
+
+.p4-status-title {
+    -unity-font-style: bold;
+    font-size: 13px;
+    white-space: normal;
+}
+
+.p4-status-action {
+    flex-shrink: 0;
+    margin-left: 8px;
+    -unity-font-style: bold;
+    min-height: 22px;
+}
+
+.p4-muted {
+    opacity: 0.6;
+    white-space: normal;
+}
+
+/* Sections */
+
+.p4-section-header {
+    flex-direction: row;
+    align-items: flex-end;
+    margin-top: 12px;
+    margin-bottom: 3px;
+}
+
+.p4-section-title {
+    -unity-font-style: bold;
+    flex-grow: 1;
+}
+
+.p4-empty {
+    opacity: 0.6;
+    padding: 2px 2px;
+}
+
+/* Incoming list */
+
+.p4-list {
+    border-width: 1px;
+    border-color: var(--unity-colors-helpbox-border);
+    border-radius: 3px;
+}
+
+.p4-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 0 6px;
+    height: 100%;
+}
+
+.p4-row-number {
+    width: 44px;
+    flex-shrink: 0;
+    opacity: 0.7;
+}
+
+.p4-row-summary {
+    flex-grow: 1;
+    flex-shrink: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.p4-row-meta {
+    flex-shrink: 0;
+    margin-left: 10px;
+    opacity: 0.6;
+}
+
+.p4-details-title {
+    -unity-font-style: bold;
+}
+
+.p4-details-text {
+    white-space: normal;
+    margin-top: 4px;
+}
+
+/* Buttons and messages */
+
+.p4-buttons {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.p4-buttons > Button {
+    margin-left: 0;
+    margin-right: 4px;
+}
+
+.p4-asset-name {
+    -unity-font-style: bold;
+}
+
+.p4-line {
+    white-space: normal;
+    margin-top: 2px;
+}
+
+.p4-line--warning {
+    color: #e0a030;
+}
