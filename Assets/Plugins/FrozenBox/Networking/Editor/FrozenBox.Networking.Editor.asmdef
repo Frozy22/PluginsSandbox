@@ -19,12 +19,19 @@
   "overrideReferences": false,
   "precompiledReferences": [],
   "autoReferenced": true,
-  "defineConstraints": [],
+  "defineConstraints": [
+    "HAS_NETCODE_GO"
+  ],
   "versionDefines": [
     {
       "name": "com.unity.netcode.gameobjects",
       "expression": "3.0.0",
       "define": "HAS_NETCODE_GO_3"
+    },
+    {
+      "name": "com.unity.netcode.gameobjects",
+      "expression": "",
+      "define": "HAS_NETCODE_GO"
     }
   ],
   "noEngineReferences": false

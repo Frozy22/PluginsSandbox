@@ -1,0 +1,27 @@
+{
+  "name": "FrozenBox.PhysicsTools",
+  "rootNamespace": "FrozenBox.PhysicsTools",
+  "references": [
+    "GUID:b7e518b6d08cf694e84b94b7edea0191",
+    "GUID:0caab94c8c0a20b4e83e8dc1e4b2a416",
+    "GUID:c1e10642d7fcc6b41bab01db03480669",
+    "GUID:d8b63aba1907145bea998dd612889d6b",
+    "GUID:1491147abca9d7d4bb7105af628b223e",
+    "GUID:6035671b996a4841ba0776e5448830b6"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.unity.netcode.gameobjects",
+      "expression": "",
+      "define": "HAS_NETCODE_GO"
+    }
+  ],
+  "noEngineReferences": false
+}

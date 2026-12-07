@@ -2,11 +2,15 @@
 
 Это Unity-проект PluginsSandbox — песочница для разработки плагинов `FrozenBox`
 (`Assets/Plugins/FrozenBox/*`: TagsSystem, Inspector, Hierarchy, Serialization, Utils,
-Signals, Fsm, Networking, StatsSystem, SaveSystem).
+Signals, Fsm, Networking, StatsSystem, SaveSystem, Trackers, PhysicsTools, Timers).
 Контроль версий — Git (`https://github.com/Frozy22/PluginsSandbox`, основная ветка `main`).
-Все модули, кроме Hierarchy, также подключены из Perforce `//IsleSurvival/main` через виртуальный
-стрим `//IsleSurvival/frozenbox-sandbox` (workspace `frozy22_PluginsSandbox`): это те же файлы,
-что и в IsleSurvival, submit идёт сразу в main. `SaveSystem/Steam` в sandbox не подключается.
+Все модули, кроме Hierarchy, а также встроенный пакет `Packages/com.harumaro.ugizmo` (UGizmo с
+локальными исправлениями, нужен PhysicsTools) подключены из Perforce `//IsleSurvival/main` через
+виртуальный стрим `//IsleSurvival/frozenbox-sandbox` (workspace `frozy22_PluginsSandbox`): это те же
+файлы, что и в IsleSurvival, submit идёт сразу в main. `SaveSystem/Steam` в sandbox не подключается.
+IsleSurvival работает на Unity 6000.6 и Netcode for GameObjects 2.x, sandbox — на 6000.7 и Netcode 3.x:
+общий код должен собираться в обоих (различия API — через `versionDefines`, например `HAS_NETCODE_GO_3`).
+На окно Script Updater для общих файлов отвечать No: автоматическая замена API сломает IsleSurvival.
 Корень проекта: `D:\_UNITY\_PROJECTS\PluginsSandbox`.
 Общаться с пользователем на русском языке.
 

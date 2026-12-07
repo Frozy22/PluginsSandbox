@@ -1,0 +1,7 @@
+{
+    "name": "UGizmo.Tests.Editor",
+    "references": ["UGizmo", "Unity.Collections", "Unity.Mathematics"],
+    "includePlatforms": ["Editor"],
+    "allowUnsafeCode": true,
+    "optionalUnityReferences": ["TestAssemblies"]
+}

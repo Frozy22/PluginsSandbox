@@ -1,0 +1,24 @@
+{
+  "name": "FrozenBox.Trackers",
+  "rootNamespace": "FrozenBox.Trackers",
+  "references": [
+    "GUID:b7e518b6d08cf694e84b94b7edea0191",
+    "GUID:0caab94c8c0a20b4e83e8dc1e4b2a416",
+    "GUID:1491147abca9d7d4bb7105af628b223e"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.unity.netcode.gameobjects",
+      "expression": "",
+      "define": "HAS_NETCODE_GO"
+    }
+  ],
+  "noEngineReferences": false
+}

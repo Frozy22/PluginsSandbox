@@ -1,0 +1,28 @@
+{
+  "name": "FrozenBox.Timers",
+  "rootNamespace": "FrozenBox.Timers",
+  "references": [
+    "GUID:d8b63aba1907145bea998dd612889d6b",
+    "GUID:1491147abca9d7d4bb7105af628b223e"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.unity.netcode.gameobjects",
+      "expression": "",
+      "define": "HAS_NETCODE_GO"
+    },
+    {
+      "name": "com.unity.netcode.gameobjects",
+      "expression": "3.0.0",
+      "define": "HAS_NETCODE_GO_3"
+    }
+  ],
+  "noEngineReferences": false
+}
