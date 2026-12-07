@@ -1,0 +1,25 @@
+{
+  "name": "FrozenBox.SaveSystem",
+  "rootNamespace": "FrozenBox.SaveSystem",
+  "references": [
+    "GUID:77221876cc6b8244180b96e320b1bcd4",
+    "GUID:0caab94c8c0a20b4e83e8dc1e4b2a416",
+    "GUID:f51ebe6a0ceec4240a699833d6309b23",
+    "GUID:b0214a6008ed146ff8f122a6a9c2f6cc"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.unity.multiplayer.playmode",
+      "expression": "",
+      "define": "HAS_MULTIPLAYER_PLAYMODE"
+    }
+  ],
+  "noEngineReferences": false
+}

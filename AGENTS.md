@@ -1,8 +1,12 @@
 # Инструкции для работы с проектом
 
 Это Unity-проект PluginsSandbox — песочница для разработки плагинов `FrozenBox`
-(`Assets/Plugins/FrozenBox/*`: TagsSystem, Inspector, Hierarchy, Serialization, Utils).
+(`Assets/Plugins/FrozenBox/*`: TagsSystem, Inspector, Hierarchy, Serialization, Utils,
+Signals, Fsm, Networking, StatsSystem, SaveSystem).
 Контроль версий — Git (`https://github.com/Frozy22/PluginsSandbox`, основная ветка `main`).
+Все модули, кроме Hierarchy, также подключены из Perforce `//IsleSurvival/main` через виртуальный
+стрим `//IsleSurvival/frozenbox-sandbox` (workspace `frozy22_PluginsSandbox`): это те же файлы,
+что и в IsleSurvival, submit идёт сразу в main. `SaveSystem/Steam` в sandbox не подключается.
 Корень проекта: `D:\_UNITY\_PROJECTS\PluginsSandbox`.
 Общаться с пользователем на русском языке.
 

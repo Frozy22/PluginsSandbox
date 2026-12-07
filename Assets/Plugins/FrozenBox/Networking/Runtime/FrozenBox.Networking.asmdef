@@ -1,0 +1,27 @@
+{
+  "name": "FrozenBox.Networking",
+  "rootNamespace": "FrozenBox.Networking",
+  "references": [
+    "GUID:b7e518b6d08cf694e84b94b7edea0191",
+    "GUID:2741954c1144dda4bb01a71b81796337",
+    "GUID:19dc91624d6ac5544a8b387ecd1b45aa",
+    "GUID:1491147abca9d7d4bb7105af628b223e",
+    "GUID:77221876cc6b8244180b96e320b1bcd4",
+    "GUID:0caab94c8c0a20b4e83e8dc1e4b2a416"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.unity.netcode.gameobjects",
+      "expression": "",
+      "define": "NETCODE_FOR_GAMEOBJECTS"
+    }
+  ],
+  "noEngineReferences": false
+}

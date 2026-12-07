@@ -1,0 +1,18 @@
+{
+  "name": "FrozenBox.Fsm",
+  "rootNamespace": "FrozenBox.Fsm",
+  "references": [
+    "GUID:a9e0633e909257b46b6d1d22f2d3cf79",
+    "GUID:b7e518b6d08cf694e84b94b7edea0191",
+    "GUID:b0214a6008ed146ff8f122a6a9c2f6cc"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

@@ -1,0 +1,14 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements"
+         xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../../../UIElementsSchema/UIElements.xsd"
+         editor-extension-mode="False">
+    <ui:BindableElement>
+        <FrozenBox.Inspector.Runtime.Elements.HideableHelpBox message-type="Error"/>
+        <uie:ObjectField binding-path="_statAsset" type="FrozenBox.StatsSystem.Runtime.StatAsset, FrozenBox.StatsSystem"
+                         label="Stat Asset"/>
+        <ui:VisualElement style="flex-direction: row;">
+            <ui:FloatField binding-path="_value" label="Value" name="Value" style="flex-grow: 1; margin-right: 3px;"/>
+            <ui:FloatField label="Value" enabled="false" name="DefaultValue" style="flex-grow: 1; margin-right: 3px;"/>
+            <ui:Toggle binding-path="_useDefaultValue" text="Use Default" style="margin-top: 1px;"/>
+        </ui:VisualElement>
+    </ui:BindableElement>
+</ui:UXML>

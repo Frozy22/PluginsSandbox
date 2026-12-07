@@ -1,0 +1,26 @@
+{
+  "name": "FrozenBox.StatsSystem.Editor",
+  "rootNamespace": "FrozenBox.StatsSystem.Editor",
+  "references": [
+    "GUID:d212d42fd5e2c934b8af9b8dc1228e8a",
+    "GUID:b7e518b6d08cf694e84b94b7edea0191",
+    "GUID:e8abc4369f5cfd645ba432af55233879",
+    "GUID:2741954c1144dda4bb01a71b81796337",
+    "GUID:7477df5e15b81ba418f6e2504aedabf6",
+    "GUID:19dc91624d6ac5544a8b387ecd1b45aa",
+    "GUID:b3d779ad379288c49b099eedb7b5ba25",
+    "GUID:7cc5c0f2c2cbfad40b90d20b46a33456",
+    "GUID:ededb022736fd4b458a1b144ec8439c4"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

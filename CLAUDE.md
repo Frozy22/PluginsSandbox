@@ -7,8 +7,9 @@
 
 ## Окружение
 
-- Unity `6000.6.0f1`, URP. Пакеты: UniTask, ZLinq, VContainer, NuGetForUnity, Input System,
-  Test Framework 1.9.0.
+- Unity `6000.7.0b11`, URP. Пакеты: UniTask, ZLinq, VContainer, NuGetForUnity, Input System,
+  Netcode for GameObjects, Multiplayer Play Mode, R3, SerializeReferenceDropdown,
+  Test Framework 1.9.0. NuGet (`Assets/packages.config`): ZLinq, R3, ObservableCollections.
 - Пакет `com.unity.pipeline` нужен для Unity CLI — не удалять.
 - Unity CLI: `C:\Users\frozy\AppData\Local\Unity\bin\unity.exe`.
 - Rider MCP: встроенный MCP-сервер Rider, `http://127.0.0.1:64342/stream`

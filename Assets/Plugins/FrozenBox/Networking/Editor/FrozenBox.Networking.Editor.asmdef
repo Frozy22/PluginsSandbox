@@ -1,0 +1,31 @@
+{
+  "name": "FrozenBox.Networking.Editor",
+  "references": [
+    "GUID:19dc91624d6ac5544a8b387ecd1b45aa",
+    "GUID:b3d779ad379288c49b099eedb7b5ba25",
+    "GUID:b7e518b6d08cf694e84b94b7edea0191",
+    "GUID:e8abc4369f5cfd645ba432af55233879",
+    "GUID:2741954c1144dda4bb01a71b81796337",
+    "GUID:7477df5e15b81ba418f6e2504aedabf6",
+    "GUID:6035671b996a4841ba0776e5448830b6",
+    "GUID:1491147abca9d7d4bb7105af628b223e",
+    "GUID:9f4f5bf029cebb64f983b7bdc29f62a1"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.unity.netcode.gameobjects",
+      "expression": "3.0.0",
+      "define": "HAS_NETCODE_GO_3"
+    }
+  ],
+  "noEngineReferences": false
+}
