@@ -13,11 +13,11 @@ namespace FrozenBox.Timers
         public float CooldownTime { get; private set; }
 
         public float CurrentTime => Time.realtimeSinceStartup - _timeSinceTrigger;
-        public float CurrentDelta => math.clamp(0f, 1f, CurrentTime / CooldownTime);
+        public float CurrentDelta => math.clamp(CurrentTime / CooldownTime, 0f, 1f);
 
         private float _timeSinceTrigger;
 
-        public bool IsInCooldown() => CurrentTime > CooldownTime;
+        public bool IsInCooldown() => CurrentTime < CooldownTime;
 
         public void Trigger()
         {

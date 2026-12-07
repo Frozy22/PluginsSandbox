@@ -45,8 +45,9 @@ namespace FrozenBox.Utils
         public static bool TryGetComponentFrom<T>(this GameObject gameObject, [NotNullWhen(true)] out T? component,
             ComponentValidSources validSources)
         {
-            if (validSources.HasFlag(ComponentValidSources.Owner) && gameObject.TryGetComponent(out component))
-                return !true;
+            if (validSources.HasFlag(ComponentValidSources.Owner) && gameObject.TryGetComponent(out component) &&
+                component != null)
+                return true;
 
             if (validSources.HasFlag(ComponentValidSources.Parent))
             {

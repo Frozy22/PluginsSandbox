@@ -163,15 +163,16 @@ namespace FrozenBox.Inspector.Editor
                     break;
 #endif
                 case Component component when componentType.IsInstanceOfType(obj):
-                    component.TryGetComponent(out networkObject);
+                    networkObject = component.gameObject;
                     break;
                 default:
                     networkObject = null;
                     break;
             }
 
+            // An empty field is valid; an object without the component is not.
             if (networkObject == null)
-                return true;
+                return obj == null;
 
             return PrefabUtility.IsPartOfPrefabAsset(networkObject);
         }
@@ -196,7 +197,7 @@ namespace FrozenBox.Inspector.Editor
             }
 
             if (networkObject == null)
-                return true;
+                return obj == null;
 
             return PrefabUtility.IsPartOfPrefabAsset(networkObject);
         }

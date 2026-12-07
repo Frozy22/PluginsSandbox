@@ -11,7 +11,7 @@ namespace FrozenBox.PhysicsTools
         /// <summary>
         ///   <para>Create a default QueryParameters struct.</para>
         /// </summary>
-        public static CastQueryParameters Default => new();
+        public static CastQueryParameters Default => new(Physics.DefaultRaycastLayers);
 
         /// <summary>
         ///   <para>A LayerMask that is used to selectively filter which colliders are considered when casting a ray.</para>

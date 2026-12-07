@@ -5,6 +5,7 @@ using System.Globalization;
 using System.Linq;
 using System.Reflection;
 using System.Text.RegularExpressions;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 using UnityEngine.Assemblies;
 
@@ -13,19 +14,12 @@ namespace FrozenBox.Utils
     /// <summary>
     /// Utility methods for common reflection-based operations.
     /// </summary>
+    [AutoStaticsCleanup]
     public static partial class ReflectionUtils
     {
         private static Assembly[]? _assemblies;
         private static List<Type[]>? _typesPerAssembly;
         private static List<Dictionary<string, Type>>? _assemblyTypeMaps;
-
-        [RuntimeInitializeOnLoadMethod]
-        private static void ClearOnStartup()
-        {
-            _assemblies = null;
-            _typesPerAssembly = null;
-            _assemblyTypeMaps = null;
-        }
 
         private static Assembly[] GetCachedAssemblies() =>
             _assemblies ??= CurrentAssemblies.GetLoadedAssemblies().ToArray();

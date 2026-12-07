@@ -15,7 +15,7 @@ namespace FrozenBox.PhysicsTools
             out float nearestDistanceSqr)
         {
             ContactPoint nearestContact = default;
-            nearestDistanceSqr = 0.0f;
+            nearestDistanceSqr = float.PositiveInfinity;
 
             foreach (var contact in collision.contacts)
             {
