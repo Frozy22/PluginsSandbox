@@ -1,0 +1,29 @@
+{
+  "name": "FrozenBox.Scanning",
+  "rootNamespace": "FrozenBox.Scanning",
+  "references": [
+    "GUID:744a7a49ce3d474da7552a2611611c22",
+    "GUID:56440a36281644b6a3b1b195e39280e7",
+    "GUID:4b5cad9cdb44fc4419a41c0fc68c7e1d",
+    "GUID:b7e518b6d08cf694e84b94b7edea0191",
+    "GUID:0caab94c8c0a20b4e83e8dc1e4b2a416",
+    "GUID:1491147abca9d7d4bb7105af628b223e",
+    "GUID:2665a8d13d1b3f18800f46e256720795",
+    "GUID:e0cd26848372d4e5c891c569017e11f1"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.unity.netcode.gameobjects",
+      "expression": "",
+      "define": "HAS_NETCODE_GO"
+    }
+  ],
+  "noEngineReferences": false
+}
