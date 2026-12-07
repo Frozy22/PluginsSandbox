@@ -1,0 +1,19 @@
+{
+  "name": "FrozenBox.Domains.Editor",
+  "rootNamespace": "FrozenBox.Domains.Editor",
+  "references": [
+    "GUID:78c159a855384b558100c90d02b435d5",
+    "GUID:7477df5e15b81ba418f6e2504aedabf6"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
